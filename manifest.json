@@ -1,0 +1,14 @@
+{
+  "id": "/Ali1/",
+  "name": "آلتین کناف",
+  "short_name": "آلتین کناف",
+  "description": "برنامه حضور و غیاب آلتین کناف سراب",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/Ali1/",
+  "scope": "/Ali1/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#172b3a",
+  "theme_color": "#172b3a"
+}
