@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head>
+<head><link rel="manifest" href="/Ali1/manifest.json">
+<meta name="theme-color" content="#172b3a">
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/Ali1/service-worker.js");
+  });
+}
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#182536"><title>آلتین کناف</title>
 <style>
