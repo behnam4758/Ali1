@@ -11,7 +11,18 @@
 :root{--n:#071321;--n2:#102b48;--g:#f3bd45;--bg:#07111e;--red:#ff526b;--green:#19d98b}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at top,#16385b,#07111e 55%);color:#f1f6ff;font-family:Tahoma,Arial;font-size:14px}
-header{background:linear-gradient(125deg,#050b15,#102d4b 65%,#071321);border-bottom:2px solid #e8b83f;padding:25px 18px}
+header{background:linear-gradient(125deg,#050b15,#102d4b 65%,#071321);border-bottom:2px solid #e8b83f;padding:25px 18px}header{
+text-align:center;
+}
+.brand{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+}
+.brand h1{
+margin:0;
+}
 header h1{font-size:29px;color:#ffd36b;margin:0 0 8px;text-shadow:0 0 18px #e8b83f66}
 header p{margin:0;color:#b9d8f4;font-size:12px}
 nav{display:flex;gap:7px;overflow-x:auto;background:#081525f5;border-top:1px solid #168dff;padding:10px 8px;position:sticky;top:0;z-index:20;box-shadow:0 5px 25px #008cff30;scrollbar-width:none}
