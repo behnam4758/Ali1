@@ -397,7 +397,100 @@ function renderReport(){
  <div class="stat"><small>مجموع مساعده و پرداختی</small><strong>${money(paid)}</strong></div>
  <div class="stat"><small>مانده حساب نیرو</small><strong>${money(earned-paid)}</strong></div>
  </div><p class="muted">مانده مثبت یعنی طلب نیرو؛ مانده منفی یعنی پرداختی بیشتر از دستمزد ثبت‌شده است.</p>`;
-}
+}function printWorkerSettlement(){
+ const id=$('reportWorker').value;
+ if(!id)return alert('ابتدا یک نیرو انتخاب کن');
+
+ const w=db.workers.find(x=>x.id===id);
+ if(!w)return alert('نیرو پیدا نشد');
+
+ const works=db.attendance.filter(a=>a.workerId===id);
+ const payments=db.payments.filter(p=>p.workerId===id);
+
+ const days=works.reduce((s,a)=>s+(Number(a.status)||0),0);
+ const earned=days*(Number(w.wage)||0);
+ const paid=payments.reduce((s,p)=>s+(Number(p.amount)||0),0);
+ const balance=earned-paid;
+
+ const workRows=works.map(a=>`
+ <tr>
+ <td>${safe(toJalaliText(a.date))}</td>
+ <td>${safe(projectName(a.projectId))}</td>
+ <td>${fa(a.status)} روز</td>
+ <td>${fa(a.overtime||0)} ساعت</td>
+ </tr>`).join('');
+
+ const payRows=payments.map(p=>`
+ <tr>
+ <td>${safe(toJalaliText(p.date))}</td>
+ <td>${safe(p.type)}</td>
+ <td>${money(p.amount)}</td>
+ <td>${safe(p.description||'-')}</td>
+ </tr>`).join('');
+
+ const win=window.open('','_blank');
+ if(!win)return alert('اجازه باز شدن پنجره چاپ را بده');
+
+ win.document.open();
+ win.document.write(`
+ <!DOCTYPE html>
+ <html lang="fa" dir="rtl">
+ <head>
+ <meta charset="UTF-8">
+ <title>تسویه حساب ${safe(w.name)}</title>
+ <style>
+ body{font-family:Tahoma,Arial;padding:25px;color:#222;direction:rtl}
+ h2{text-align:center;color:#173b5b}
+ h3{margin-top:25px;color:#173b5b}
+ .info{line-height:2.5;border:1px solid #aaa;padding:12px}
+ table{width:100%;border-collapse:collapse;margin-top:12px}
+ th,td{border:1px solid #999;padding:9px;text-align:center;font-size:12px}
+ th{background:#e8eef4}
+ .total{margin-top:20px;padding:15px;border:2px solid #173b5b;line-height:2.5}
+ .sign{display:flex;justify-content:space-between;margin-top:75px}
+ .sign div{width:40%;text-align:center;line-height:3}
+ @media print{body{padding:10px}}
+ </style>
+ </head>
+ <body>
+ <h2>اوستا یار | برگه تسویه حساب کارگر</h2>
+ <div class="info">
+ نام کارگر: ${safe(w.name)}<br>
+ نقش: ${safe(w.role)}<br>
+ شماره تماس: ${safe(w.phone||'-')}<br>
+ تاریخ صدور: ${safe(today())}
+ </div>
+
+ <h3>گزارش کارکرد</h3>
+ <table>
+ <tr><th>تاریخ</th><th>پروژه</th><th>کارکرد</th><th>اضافه‌کاری</th></tr>
+ ${workRows||'<tr><td colspan="4">کارکردی ثبت نشده است</td></tr>'}
+ </table>
+
+ <h3>سوابق پرداخت و مساعده</h3>
+ <table>
+ <tr><th>تاریخ</th><th>نوع</th><th>مبلغ</th><th>توضیحات</th></tr>
+ ${payRows||'<tr><td colspan="4">پرداختی ثبت نشده است</td></tr>'}
+ </table>
+
+ <div class="total">
+ جمع روزهای کارکرد: ${fa(days)} روز<br>
+ مجموع دستمزد: ${money(earned)}<br>
+ مجموع پرداختی و مساعده: ${money(paid)}<br>
+ <strong>مانده حساب: ${money(balance)}</strong><br>
+ ${balance>0?'طلب کارگر':balance<0?'اضافه پرداخت به کارگر':'حساب تسویه است'}
+ </div>
+
+ <div class="sign">
+ <div>امضای کارگر<br>اثر انگشت</div>
+ <div>امضای استادکار<br>آلتین کناف سراب</div>
+ </div>
+ </body>
+ </html>
+ `);
+ win.document.close();
+ setTimeout(()=>{win.focus();win.print()},700);
+ }
 function findJalaliDay(y,m,d){
  const start=new Date(Date.UTC(y+621,0,1,12));
  for(let i=0;i<400;i++){
