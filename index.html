@@ -207,7 +207,8 @@ footer{text-align:center;padding:20px;color:#829bb5;font-size:11px}
 <section id="reports">
 <div class="card">
 <h2>گزارش حساب نیروها</h2>
-<label>انتخاب نیرو</label><select id="reportWorker" onchange="renderReport()"></select>
+<label>انتخاب نیرو</label><select id="reportWorker" onchange="renderReport()"></select><div id="reportResult"></div>
+<button class="btn gold" onclick="printWorkerSettlement()">چاپ و دریافت PDF تسویه</button>
 <button class="btn gold" onclick="printWorkerSettlement()">چاپ و دریافت PDF تسویه</button>
 </div>
 </section>
