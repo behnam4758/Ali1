@@ -470,5 +470,11 @@ if(!$('rDate').value)$('rDate').value=new Date().toISOString().slice(0,10);
 if(!$('eDate').value)$('eDate').value=new Date().toISOString().slice(0,10);
 render();
 </script>
-</body>
+</body><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/Ali1/service-worker.js");
+  });
+}
+</script>
 </html>
