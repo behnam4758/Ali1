@@ -1,25 +1,22 @@
 {
   "id": "/Ali1/",
-  "name": "آلتین کناف",
-  "short_name": "آلتین کناف",
-  "description": "برنامه حضور و غیاب آلتین کناف سراب",
-  "lang": "fa",
-  "dir": "rtl",
+  "name": "اوستا یار",
+  "short_name": "اوستا یار",
+  "description": "مدیریت استادکاران، نیروها، پروژه‌ها و حساب‌وکتاب مالی",
   "start_url": "/Ali1/",
   "scope": "/Ali1/",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#172b3a",
   "theme_color": "#172b3a",
   "icons": [
     {
-      "src": "/Ali1/192.png",
+      "src": "192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/Ali1/512.png",
+      "src": "512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
