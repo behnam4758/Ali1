@@ -1,51 +1,278 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head><link rel="manifest" href="/Ali1/manifest.json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172b3a">
+<title>اوستا یار | مدیریت استادکار و پروژه</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--navy:#172b3a;--navy2:#223e52;--gold:#d5ad55;--bg:#f3f5f7;--card:#fff;--text:#1e2933;--muted:#6b7280;--line:#e5e9ed;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 16px 18px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;color:#dbe4ea;font-size:13px}
+main{max-width:980px;margin:auto;padding:14px}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--navy);padding:10px 13px;border-radius:12px;font-weight:bold}
+nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #172b3a0a}
+h2{font-size:17px;margin:0 0 13px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.stat small{display:block;color:var(--muted);margin-bottom:7px}
+.stat strong{font-size:21px;color:var(--navy)}
+label{display:block;font-size:13px;color:#475569;margin:10px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #ccd4dc;border-radius:10px;background:#fff;font:inherit;font-size:14px}
+button.primary{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:bold;margin-top:12px}
+button.gold{background:var(--gold);color:#172b3a;border:0;border-radius:10px;padding:10px 13px;font:inherit;font-weight:bold}
+button.danger{background:#fff0ef;color:var(--red);border:1px solid #f2c5c1;border-radius:9px;padding:7px 10px}
+button.small{padding:7px 10px;font-size:12px;margin:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:10px 7px;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:18px;font-size:13px}
+.hidden{display:none!important}
+.hint{font-size:12px;color:var(--muted);line-height:1.8}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:700px){.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>اوستا یار</h1>
+<p>سامانه مدیریت استادکاران، شاگردان و پروژه‌ها</p>
+</header>
+<main>
+<nav>
+<button class="active" data-tab="home">داشبورد</button>
+<button data-tab="workers">نیروها</button>
+<button data-tab="projects">پروژه‌ها</button>
+<button data-tab="attendance">حضور و غیاب</button>
+<button data-tab="payments">پرداخت‌ها</button>
+<button data-tab="reports">گزارش‌ها</button>
+<button data-tab="backup">پشتیبان</button>
+</nav>
+
+<section id="home" class="page">
+<div class="grid">
+<div class="stat"><small>تعداد نیروها</small><strong id="sWorkers">۰</strong></div>
+<div class="stat"><small>تعداد پروژه‌ها</small><strong id="sProjects">۰</strong></div>
+<div class="stat"><small>جمع پرداختی‌ها</small><strong id="sPaid">۰</strong></div>
+<div class="stat"><small>کارکردهای ثبت‌شده</small><strong id="sDays">۰</strong></div>
+</div>
+<div class="panel">
+<h2>شروع سریع</h2>
+<p class="hint">ابتدا نیروها و پروژه‌ها را ثبت کن. سپس حضور و غیاب و پرداخت‌ها را وارد کن. اطلاعات این نسخه فعلاً روی همین گوشی ذخیره می‌شود.</p>
+<div class="row">
+<button class="gold" onclick="showTab('workers')">ثبت نیرو</button>
+<button class="gold" onclick="showTab('projects')">ثبت پروژه</button>
+</div>
+</div>
+</section>
+
+<section id="workers" class="page hidden">
+<div class="panel">
+<h2>ثبت نیروی جدید</h2>
+<div class="two">
+<div><label>نام و نام خانوادگی</label><input id="wName" placeholder="مثلاً علی رضایی"></div>
+<div><label>نقش</label><select id="wRole"><option>شاگرد</option><option>استادکار</option><option>پیمانکار</option></select></div>
+</div>
+<div class="two">
+<div><label>مزد روزانه (تومان)</label><input id="wWage" type="number" min="0"></div>
+<div><label>شماره تماس (اختیاری)</label><input id="wPhone" inputmode="tel"></div>
+</div>
+<button class="primary" onclick="addWorker()">ذخیره نیرو</button>
+</div>
+<div class="panel"><h2>فهرست نیروها</h2><div id="workerList"></div></div>
+</section>
+
+<section id="projects" class="page hidden">
+<div class="panel">
+<h2>ثبت پروژه جدید</h2>
+<label>نام پروژه</label><input id="pName" placeholder="مثلاً کناف منزل آقای احمدی">
+<div class="two">
+<div><label>نام کارفرما (اختیاری)</label><input id="pClient"></div>
+<div><label>مبلغ قرارداد (تومان)</label><input id="pContract" type="number" min="0"></div>
+</div>
+<label>توضیحات</label><input id="pNote">
+<button class="primary" onclick="addProject()">ذخیره پروژه</button>
+</div>
+<div class="panel"><h2>فهرست پروژه‌ها</h2><div id="projectList"></div></div>
+</section>
+
+<section id="attendance" class="page hidden">
+<div class="panel">
+<h2>ثبت حضور و غیاب</h2>
+<div class="two">
+<div><label>تاریخ</label><input id="aDate" type="date"></div>
+<div><label>پروژه</label><select id="aProject"></select></div>
+</div>
+<div class="two">
+<div><label>نیرو</label><select id="aWorker"></select></div>
+<div><label>وضعیت</label><select id="aStatus"><option value="1">یک روز کامل</option><option value="0.5">نیم‌روز</option><option value="0">غیبت</option><option value="1.5">یک‌ونیم روز</option><option value="2">دو روز</option></select></div>
+</div>
+<label>اضافه‌کاری (ساعت)</label><input id="aOvertime" type="number" min="0" step="0.5" value="0">
+<label>توضیحات</label><input id="aNote">
+<button class="primary" onclick="addAttendance()">ثبت کارکرد</button>
+</div>
+<div class="panel"><h2>سوابق کارکرد</h2><div id="attendanceList"></div></div>
+</section>
+
+<section id="payments" class="page hidden">
+<div class="panel">
+<h2>ثبت پرداخت یا مساعده</h2>
+<div class="two">
+<div><label>نیرو</label><select id="payWorker"></select></div>
+<div><label>پروژه (اختیاری)</label><select id="payProject"></select></div>
+</div>
+<div class="two">
+<div><label>مبلغ (تومان)</label><input id="payAmount" type="number" min="1"></div>
+<div><label>نوع</label><select id="payType"><option>پرداخت دستمزد</option><option>مساعده</option><option>تسویه حساب</option></select></div>
+</div>
+<div class="two">
+<div><label>تاریخ</label><input id="payDate" type="date"></div>
+<div><label>توضیحات</label><input id="payNote"></div>
+</div>
+<button class="primary" onclick="addPayment()">ثبت پرداخت</button>
+</div>
+<div class="panel"><h2>سوابق پرداخت</h2><div id="paymentList"></div></div>
+</section>
+
+<section id="reports" class="page hidden">
+<div class="panel">
+<h2>گزارش حساب نیروها</h2>
+<p class="hint">مانده تقریبی = دستمزد کارکرد ثبت‌شده منهای پرداخت‌ها و مساعده‌ها.</p>
+<div id="reportList"></div>
+</div>
+</section>
+
+<section id="backup" class="page hidden">
+<div class="panel">
+<h2>پشتیبان‌گیری و بازیابی</h2>
+<p class="hint">فایل پشتیبان را در جای امن نگه دار. اطلاعات این نسخه فقط روی همین دستگاه ذخیره می‌شود و با پاک‌شدن داده‌های مرورگر ممکن است از بین برود.</p>
+<button class="primary" onclick="exportData()">دانلود فایل پشتیبان</button>
+<label>بازیابی از فایل پشتیبان</label>
+<input type="file" id="restoreFile" accept=".json,application/json">
+<button class="gold" onclick="importData()">بازیابی اطلاعات</button>
+</div>
+</section>
+<footer>اوستا یار • نسخه آزمایشی آفلاین</footer>
+</main>
+
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/Ali1/service-worker.js");
-  });
+const KEY='ostayar_local_v1';
+let db=load();
+function load(){
+try{return JSON.parse(localStorage.getItem(KEY))||{workers:[],projects:[],attendance:[],payments:[]}}
+catch(e){return{workers:[],projects:[],attendance:[],payments:[]}}
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function fa(n){return (Number(n)||0).toLocaleString('fa-IR')}
+function money(n){return fa(n)+' تومان'}
+function val(x){return document.getElementById(x).value}
+function set(x,v){document.getElementById(x).value=v}
+function today(){return new Date().toISOString().slice(0,10)}
+function showTab(t){
+document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+document.getElementById(t).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+render()
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+function addWorker(){
+let name=val('wName').trim();
+if(!name)return alert('نام نیرو را وارد کن');
+db.workers.push({id:id(),name,role:val('wRole'),wage:Number(val('wWage'))||0,phone:val('wPhone')});
+['wName','wWage','wPhone'].forEach(x=>set(x,''));
+save()
+}
+function addProject(){
+let name=val('pName').trim();
+if(!name)return alert('نام پروژه را وارد کن');
+db.projects.push({id:id(),name,client:val('pClient'),contract:Number(val('pContract'))||0,note:val('pNote')});
+['pName','pClient','pContract','pNote'].forEach(x=>set(x,''));
+save()
+}
+function addAttendance(){
+if(!db.workers.length)return alert('اول یک نیرو ثبت کن');
+if(!val('aWorker'))return alert('نیرو را انتخاب کن');
+db.attendance.push({id:id(),date:val('aDate')||today(),worker:val('aWorker'),project:val('aProject'),status:Number(val('aStatus')),overtime:Number(val('aOvertime'))||0,note:val('aNote')});
+set('aOvertime','0');set('aNote','');save()
+}
+function addPayment(){
+let amount=Number(val('payAmount'));
+if(!val('payWorker')||amount<=0)return alert('نیرو و مبلغ معتبر را وارد کن');
+db.payments.push({id:id(),worker:val('payWorker'),project:val('payProject'),amount,type:val('payType'),date:val('payDate')||today(),note:val('payNote')});
+set('payAmount','');set('payNote','');save()
+}
+function del(kind,idv){
+if(!confirm('این مورد حذف شود؟'))return;
+db[kind]=db[kind].filter(x=>x.id!==idv);save()
+}
+function workerName(idv){return db.workers.find(x=>x.id===idv)?.name||'نیروی حذف‌شده'}
+function projectName(idv){return db.projects.find(x=>x.id===idv)?.name||'بدون پروژه'}
+function table(headers,rows){
+if(!rows.length)return '<div class="empty">هنوز موردی ثبت نشده است</div>';
+return '<div style="overflow:auto"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'
+}
+function render(){
+document.getElementById('sWorkers').textContent=fa(db.workers.length);
+document.getElementById('sProjects').textContent=fa(db.projects.length);
+document.getElementById('sPaid').textContent=money(db.payments.reduce((s,p)=>s+p.amount,0));
+document.getElementById('sDays').textContent=fa(db.attendance.reduce((s,a)=>s+a.status,0));
+
+document.getElementById('workerList').innerHTML=table(['نام','نقش','مزد روزانه','عملیات'],db.workers.map(w=>`<tr><td>${esc(w.name)}</td><td>${w.role}</td><td>${money(w.wage)}</td><td><button class="danger small" onclick="del('workers','${w.id}')">حذف</button></td></tr>`));
+
+document.getElementById('projectList').innerHTML=table(['پروژه','کارفرما','قرارداد','عملیات'],db.projects.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.client||'-')}</td><td>${money(p.contract)}</td><td><button class="danger small" onclick="del('projects','${p.id}')">حذف</button></td></tr>`));
+
+['aWorker','payWorker'].forEach(k=>document.getElementById(k).innerHTML='<option value="">انتخاب نیرو</option>'+db.workers.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join(''));
+
+['aProject','payProject'].forEach(k=>document.getElementById(k).innerHTML='<option value="">بدون پروژه</option>'+db.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join(''));
+
+document.getElementById('attendanceList').innerHTML=table(['تاریخ','نیرو','پروژه','کارکرد','اضافه‌کاری','عملیات'],db.attendance.slice().reverse().map(a=>`<tr><td>${a.date}</td><td>${esc(workerName(a.worker))}</td><td>${esc(projectName(a.project))}</td><td>${fa(a.status)}</td><td>${fa(a.overtime)}</td><td><button class="danger small" onclick="del('attendance','${a.id}')">حذف</button></td></tr>`));
+
+document.getElementById('paymentList').innerHTML=table(['تاریخ','نیرو','نوع','مبلغ','عملیات'],db.payments.slice().reverse().map(p=>`<tr><td>${p.date}</td><td>${esc(workerName(p.worker))}</td><td>${p.type}</td><td>${money(p.amount)}</td><td><button class="danger small" onclick="del('payments','${p.id}')">حذف</button></td></tr>`));
+
+document.getElementById('reportList').innerHTML=table(['نیرو','روز کارکرد','دستمزد محاسبه‌شده','پرداخت و مساعده','مانده'],db.workers.map(w=>{
+let days=db.attendance.filter(a=>a.worker===w.id).reduce((s,a)=>s+a.status,0);
+let earned=days*w.wage;
+let paid=db.payments.filter(p=>p.worker===w.id).reduce((s,p)=>s+p.amount,0);
+return `<tr><td>${esc(w.name)}</td><td>${fa(days)}</td><td>${money(earned)}</td><td>${money(paid)}</td><td><b>${money(earned-paid)}</b></td></tr>`
+}));
+}
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+}
+function exportData(){
+let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);
+a.download='ostayar-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)
+}
+function importData(){
+let f=document.getElementById('restoreFile').files[0];
+if(!f)return alert('اول فایل پشتیبان را انتخاب کن');
+let r=new FileReader();
+r.onload=()=>{
+try{
+let x=JSON.parse(r.result);
+if(!x.workers||!x.projects||!x.attendance||!x.payments)throw Error();
+if(!confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟'))return;
+db=x;save();alert('بازیابی انجام شد')
+}catch(e){alert('فایل پشتیبان معتبر نیست')}
+};
+r.readAsText(f)
+}
+set('aDate',today());set('payDate',today());render();
+if('serviceWorker'in navigator){
+window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}))
 }
 </script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#182536"><title>آلتین کناف</title>
-<style>
-:root{--bg:#f3f5f7;--card:#fff;--ink:#172333;--muted:#738092;--gold:#bd913b;--line:#e7ebef;--green:#167b58;--red:#b64b4b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px}.wrap{max-width:760px;margin:auto;padding:16px 14px 40px}.brand{background:linear-gradient(135deg,#172536,#263b50);color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 8px 24px #17253620}.brand small{color:#d9bd80;letter-spacing:2px}.brand h1{font-size:25px;margin:7px 0 4px}.brand p{margin:0;color:#d2dbe4;font-size:12px}.tabs{display:flex;gap:8px;margin:12px 0;overflow:auto}.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 15px;border-radius:12px;white-space:nowrap;font:inherit}.tab.active{background:#203449;color:#fff;border-color:#203449}.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:0 3px 12px #17253608}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:12px}.monthnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.monthnav button,.smallbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit}.monthtitle{font-weight:bold;font-size:17px}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.week div{text-align:center;color:var(--muted);font-size:11px;padding:7px 0}.day{min-height:58px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 2px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;gap:4px}.day.empty{border:0;background:transparent}.day.today{outline:2px solid var(--gold)}.day.selected{border:2px solid #203449}.day .num{font-weight:bold}.day .mark{font-size:10px;line-height:1.2}.day.full{background:#e8f5ef;border-color:#b9dfcd}.day.half{background:#fff5df;border-color:#efd79f}.day.off,.day.absent{background:#f8eded;border-color:#edcccc}.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:4px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#f7f9fb;border-radius:12px;padding:12px}.stat strong{display:block;font-size:17px;margin-top:5px}.gold{color:#9a7025}.green{color:var(--green)}.red{color:var(--red)}label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}input,select,textarea{width:100%;border:1px solid #dce2e8;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus{outline:2px solid #d8c18e;border-color:var(--gold)}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.choice{padding:11px 4px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit}.choice.active{background:#203449;color:#fff;border-color:#203449}.btn{border:0;border-radius:11px;padding:12px 16px;background:#203449;color:white;font:inherit;width:100%;margin-top:12px}.btn.goldbtn{background:var(--gold);color:#fff}.btn.danger{background:#fff;color:var(--red);border:1px solid #e8caca}.sectiontitle{font-size:16px;font-weight:bold;margin:0 0 10px}.listitem{padding:11px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.hint{background:#fff9eb;border:1px solid #f1dfb8;padding:11px;border-radius:11px;color:#765c2c;font-size:12px;line-height:1.8}.footer{text-align:center;color:#98a1ac;font-size:11px;margin-top:18px}.hidden{display:none!important}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.day{min-height:70px}.wrap{padding-top:24px}}
-</style></head>
-<body><main class="wrap">
-<header class="brand"><small>ALTIN KNAUF • SERAB</small><h1>آلتین کناف</h1><p>مدیریت کارکرد، اضافه‌کاری و تسویه حساب</p></header>
-<nav class="tabs"><button class="tab active" data-tab="work">تقویم و کارکرد</button><button class="tab" data-tab="payments">پرداخت‌ها</button><button class="tab" data-tab="settings">تنظیمات و پشتیبان</button></nav>
-<section id="work" class="panel active">
-<div class="card"><div class="row"><div><div class="muted">کارکرد شاگرد</div><div style="font-size:20px;font-weight:bold;margin-top:4px">علی</div></div><div style="text-align:left"><div class="muted">دستمزد روزانه فعلی</div><strong id="currentRate" class="gold">۱٬۷۰۰٬۰۰۰ تومان</strong></div></div></div>
-<div class="card"><div class="monthnav"><button id="prevMonth">ماه قبل</button><div id="monthTitle" class="monthtitle">—</div><button id="nextMonth">ماه بعد</button></div><div class="week"><div>ش</div><div>ی</div><div>د</div><div>س</div><div>چ</div><div>پ</div><div>ج</div></div><div id="calendar" class="days"></div><div class="legend"><span><i class="dot" style="background:#64b68d"></i>کامل</span><span><i class="dot" style="background:#e4bd5c"></i>نصف‌روز</span><span><i class="dot" style="background:#d58b8b"></i>تعطیل/غیبت</span></div></div>
-<div class="card"><div class="row"><h3 class="sectiontitle" id="selectedTitle">ثبت کارکرد روز</h3><span class="muted" id="selectedDate"></span></div><div class="choices" id="workChoices"><button class="choice" data-kind="full">کامل</button><button class="choice" data-kind="half">نصف‌روز</button><button class="choice" data-kind="off">تعطیل</button><button class="choice" data-kind="absent">غیبت</button></div><label for="overtime">اضافه‌کاری (ساعت)</label><input id="overtime" type="number" min="0" step="0.5" placeholder="مثلاً ۲">
-<label for="dayNote">توضیحات (اختیاری)</label><input id="dayNote" maxlength="120" placeholder="مثلاً کار در پروژه ..."><button id="saveDay" class="btn">ذخیره کارکرد این روز</button><button id="deleteDay" class="btn danger hidden">حذف ثبت این روز</button></div>
-<div class="card"><h3 class="sectiontitle">خلاصه کارکرد این ماه</h3><div class="stats"><div class="stat"><span class="muted">روزهای معادل</span><strong id="monthDays">۰</strong></div><div class="stat"><span class="muted">ساعت اضافه‌کاری</span><strong id="monthOT">۰</strong></div><div class="stat"><span class="muted">مبلغ کارکرد ماه</span><strong id="monthEarn">۰</strong></div><div class="stat"><span class="muted">روزهای ثبت‌شده</span><strong id="monthCount">۰</strong></div></div></div>
-<div class="card"><h3 class="sectiontitle">حساب کلی تا امروز</h3><div class="stats"><div class="stat"><span class="muted">کل روزهای معادل</span><strong id="allDays">۰</strong></div><div class="stat"><span class="muted">کل اضافه‌کاری</span><strong id="allOT">۰</strong></div><div class="stat"><span class="muted">مجموع دستمزد</span><strong id="allEarn">۰</strong></div><div class="stat"><span class="muted">مجموع پرداختی</span><strong id="allPaid">۰</strong></div></div><div style="margin-top:12px;padding:15px;background:#edf6f1;border-radius:12px"><div class="muted">مانده بدهکاری به علی</div><div id="balance" class="green" style="font-size:24px;font-weight:bold;margin-top:5px">۰ تومان</div></div><p class="muted">اضافه‌کاری به نسبت دستمزد همان روز محاسبه می‌شود؛ هر ۸ ساعت برابر یک روز دستمزد است.</p></div>
-</section>
-<section id="payments" class="panel"><div class="card"><h3 class="sectiontitle">ثبت پرداخت به علی</h3><label for="payDate">تاریخ پرداخت</label><input id="payDate" type="date"><label for="payAmount">مبلغ پرداختی (تومان)</label><input id="payAmount" type="number" min="1" step="1000" placeholder="مثلاً ۵۰۰۰۰۰۰"><label for="payNote">توضیحات (اختیاری)</label><input id="payNote" maxlength="120" placeholder="مثلاً علی‌الحساب"><button id="addPayment" class="btn">ثبت پرداخت</button></div><div class="card"><h3 class="sectiontitle">سوابق پرداخت</h3><div id="paymentList" class="muted">هنوز پرداختی ثبت نشده است.</div></div></section>
-<section id="settings" class="panel"><div class="card"><h3 class="sectiontitle">تنظیم دستمزد روزانه</h3><div class="hint">نرخ جدید از امروز برای کارکردهای جدید اعمال می‌شود. مبلغ روزهایی که قبلاً ثبت شده‌اند با نرخ قبلی باقی می‌ماند.</div><label for="newRate">دستمزد هر روز کامل (تومان)</label><input id="newRate" type="number" min="1" step="1000"><button id="saveRate" class="btn">ثبت دستمزد جدید</button><div id="rateHistory" style="margin-top:12px"></div></div><div class="card"><h3 class="sectiontitle">پشتیبان اطلاعات</h3><div class="hint">اطلاعات در همین مرورگر و همین گوشی ذخیره می‌شود. برای جلوگیری از پاک شدن اطلاعات، مرتباً فایل پشتیبان بگیر و آن را در جای امن نگه دار.</div><button id="backup" class="btn">دانلود نسخه پشتیبان</button><label for="restoreFile">بازیابی از فایل پشتیبان</label><input id="restoreFile" type="file" accept="application/json"><button id="restore" class="btn goldbtn">بازیابی اطلاعات</button></div><div class="card"><h3 class="sectiontitle">اطلاعات برنامه</h3><div class="muted">نام برنامه: آلتین کناف<br>شاگرد: علی<br>نسخه آزمایشی اولیه</div></div></section>
-<div class="footer">آلتین کناف سراب • اطلاعات این نسخه روی همین دستگاه ذخیره می‌شود</div></main>
-<script>
-const KEY='altinKanafData_v1';const faNum=n=>Number(n||0).toLocaleString('fa-IR');const money=n=>faNum(Math.round(n))+' تومان';const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}let db=load()||{days:{},payments:[],rates:[{date:todayISO(),amount:1700000}]};function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
-const fmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'});const parts=d=>{let o={};fmt.formatToParts(d).forEach(p=>o[p.type]=p.value);return o};const jalali=d=>parts(d);function dateFromISO(s){let [y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd,12)}function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-let selected=todayISO(),viewDate=dateFromISO(selected),kind='full';function getRate(date){let eligible=db.rates.filter(r=>r.date<=date).sort((a,b)=>a.date.localeCompare(b.date));return eligible.length?eligible[eligible.length-1].amount:db.rates[0].amount}
-function dayValue(r){if(!r)return 0;return (r.kind==='full'?1:r.kind==='half'?.5:0)+(Number(r.overtime)||0)/8}
-function amountFor(r){return dayValue(r)*Number(r.rate||0)}
-function jalaliMonthKey(d){let p=jalali(d);return p.year+'/'+p.month}function renderCalendar(){let p=jalali(viewDate),key=jalaliMonthKey(viewDate);document.getElementById('monthTitle').textContent=p.month+' '+p.year;let start=new Date(viewDate);start.setDate(1);while(jalaliMonthKey(start)!==key)start.setDate(start.getDate()+1);let offset=(start.getDay()+1)%7;let arr=[];for(let i=0;i<offset;i++)arr.push(null);let cur=new Date(start);while(jalaliMonthKey(cur)===key){arr.push(new Date(cur));cur.setDate(cur.getDate()+1)}let html=arr.map(d=>{if(!d)return '<div class="day empty"></div>';let k=iso(d),r=db.days[k],n=jalali(d).day,cl=r?' '+r.kind:'',mark=r?({full:'کامل',half:'نصف',off:'تعطیل',absent:'غیبت'}[r.kind]||'ثبت'):'',today=k===todayISO()?' today':'',sel=k===selected?' selected':'';return `<button class="day${cl}${today}${sel}" data-date="${k}"><span class="num">${n}</span><span class="mark">${mark}</span></button>`}).join('');document.getElementById('calendar').innerHTML=html;document.querySelectorAll('.day[data-date]').forEach(b=>b.onclick=()=>selectDay(b.dataset.date));}
-function selectDay(k){selected=k;let d=dateFromISO(k),r=db.days[k];document.getElementById('selectedDate').textContent=fmt.format(d);document.getElementById('selectedTitle').textContent='ثبت کارکرد روز';kind=r?.kind||'full';document.querySelectorAll('.choice').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));document.getElementById('overtime').value=r?.overtime??'';document.getElementById('dayNote').value=r?.note||'';document.getElementById('deleteDay').classList.toggle('hidden',!r);renderCalendar()}
-function sumData(filter){let days=Object.entries(db.days).filter(([k])=>!filter||filter(k));let worked=days.reduce((a,[,r])=>a+dayValue(r),0),ot=days.reduce((a,[,r])=>a+(Number(r.overtime)||0),0),earned=days.reduce((a,[,r])=>a+amountFor(r),0);return {worked,ot,earned,count:days.length}}
-function renderSummary(){let month=jalaliMonthKey(dateFromISO(selected)),m=sumData(k=>jalaliMonthKey(dateFromISO(k))===month),a=sumData();let paid=db.payments.reduce((s,p)=>s+Number(p.amount),0),balance=a.earned-paid;document.getElementById('monthDays').textContent=faNum(m.worked);document.getElementById('monthOT').textContent=faNum(m.ot)+' ساعت';document.getElementById('monthEarn').textContent=money(m.earned);document.getElementById('monthCount').textContent=faNum(m.count);document.getElementById('allDays').textContent=faNum(a.worked);document.getElementById('allOT').textContent=faNum(a.ot)+' ساعت';document.getElementById('allEarn').textContent=money(a.earned);document.getElementById('allPaid').textContent=money(paid);let bal=document.getElementById('balance');bal.textContent=money(Math.abs(balance))+(balance<0?' (بستانکاری علی)':'');bal.className=balance<0?'red':'green';document.getElementById('currentRate').textContent=money(getRate(todayISO()));document.getElementById('newRate').value=getRate(todayISO())}
-function renderPayments(){let el=document.getElementById('paymentList');if(!db.payments.length){el.textContent='هنوز پرداختی ثبت نشده است.';return}el.innerHTML=[...db.payments].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="listitem"><div class="row"><strong>${money(p.amount)}</strong><span class="muted">${fmt.format(dateFromISO(p.date))}</span></div><div class="row"><span class="muted">${escapeHtml(p.note||'پرداخت به علی')}</span><button class="smallbtn" data-delpay="${p.id}">حذف</button></div></div>`).join('');el.querySelectorAll('[data-delpay]').forEach(b=>b.onclick=()=>{if(confirm('این پرداخت حذف شود؟')){db.payments=db.payments.filter(p=>p.id!==b.dataset.delpay);persist();renderAll()}})}function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderRates(){document.getElementById('rateHistory').innerHTML='<div class="muted">سوابق دستمزد:</div>'+[...db.rates].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>`<div class="listitem row"><span>${fmt.format(dateFromISO(r.date))}</span><strong>${money(r.amount)}</strong></div>`).join('')}
-function renderAll(){renderCalendar();selectDay(selected);renderSummary();renderPayments();renderRates()}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});document.getElementById('prevMonth').onclick=()=>{viewDate.setDate(1);viewDate.setDate(viewDate.getDate()-1);renderCalendar()};document.getElementById('nextMonth').onclick=()=>{let d=new Date(viewDate);d.setDate(1);d.setMonth(d.getMonth()+1);viewDate=d;renderCalendar()};document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('active',x===b))});
-document.getElementById('saveDay').onclick=()=>{let ot=Number(document.getElementById('overtime').value||0);if(ot<0||!Number.isFinite(ot)){alert('ساعت اضافه‌کاری معتبر نیست');return}let old=db.days[selected];db.days[selected]={kind,overtime:ot,note:document.getElementById('dayNote').value.trim(),rate:old?.rate||getRate(selected)};persist();renderAll();alert('کارکرد این روز ذخیره شد')};document.getElementById('deleteDay').onclick=()=>{if(confirm('ثبت کارکرد این روز حذف شود؟')){delete db.days[selected];persist();renderAll()}};
-document.getElementById('addPayment').onclick=()=>{let amount=Number(document.getElementById('payAmount').value),date=document.getElementById('payDate').value||todayISO();if(!(amount>0)){alert('مبلغ پرداختی را وارد کن');return}db.payments.push({id:String(Date.now()),date,amount,note:document.getElementById('payNote').value.trim()});persist();document.getElementById('payAmount').value='';document.getElementById('payNote').value='';renderAll();alert('پرداخت ثبت شد')};document.getElementById('payDate').value=todayISO();
-document.getElementById('saveRate').onclick=()=>{let amount=Number(document.getElementById('newRate').value);if(!(amount>0)){alert('مبلغ دستمزد معتبر نیست');return}let t=todayISO(),existing=db.rates.find(r=>r.date===t);if(existing)existing.amount=amount;else db.rates.push({date:t,amount});persist();renderAll();alert('دستمزد جدید ثبت شد')};
-document.getElementById('backup').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='altin-kanaf-backup-'+todayISO()+'.json';a.click();URL.revokeObjectURL(url)};document.getElementById('restore').onclick=()=>{let f=document.getElementById('restoreFile').files[0];if(!f){alert('اول فایل پشتیبان را انتخاب کن');return}let rd=new FileReader();rd.onload=()=>{try{let x=JSON.parse(rd.result);if(!x.days||!Array.isArray(x.payments)||!Array.isArray(x.rates))throw Error();if(confirm('اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین شود؟')){db=x;persist();renderAll();alert('اطلاعات بازیابی شد')}}catch(e){alert('فایل پشتیبان معتبر نیست')}};rd.readAsText(f)};
-renderAll();
-</script></body></html>
+</body>
+  </html>
+  
