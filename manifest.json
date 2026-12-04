@@ -2,21 +2,24 @@
   "id": "/Ali1/",
   "name": "اوستا یار",
   "short_name": "اوستا یار",
-  "description": "مدیریت استادکاران، نیروها، پروژه‌ها و حساب‌وکتاب مالی",
+  "description": "سامانه مدیریت استادکاران، نیروها، پروژه‌ها، حضور و غیاب و حسابداری مالی",
+  "lang": "fa",
+  "dir": "rtl",
   "start_url": "/Ali1/",
   "scope": "/Ali1/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#172b3a",
   "theme_color": "#172b3a",
   "icons": [
     {
-      "src": "192.png",
+      "src": "/Ali1/192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "512.png",
+      "src": "/Ali1/512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
