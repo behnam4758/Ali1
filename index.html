@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -8,46 +7,29 @@
 <link rel="manifest" href="manifest.json">
 <title>اوستا یار</title>
 <style>
-:root{--n:#071321;--n2:#102b48;--g:#f3bd45;--bg:#07111e;--red:#ff526b;--green:#19d98b}
+:root{--n:#071321;--g:#f3bd45}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at top,#16385b,#07111e 55%);color:#f1f6ff;font-family:Tahoma,Arial;font-size:14px}
-header{background:linear-gradient(125deg,#050b15,#102d4b 65%,#071321);border-bottom:2px solid #e8b83f;padding:25px 18px}header{
-text-align:center;
-}
-.brand{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:12px;
-}
-.brand h1{
-margin:0;
-}
-header h1{font-size:29px;color:#ffd36b;margin:0 0 8px;text-shadow:0 0 18px #e8b83f66}
+header{background:linear-gradient(125deg,#050b15,#102d4b 65%,#071321);border-bottom:2px solid #e8b83f;padding:22px;text-align:center}
+header h1{font-size:27px;color:#ffd36b;margin:0 0 8px}
 header p{margin:0;color:#b9d8f4;font-size:12px}
-nav{display:flex;gap:7px;overflow-x:auto;background:#081525f5;border-top:1px solid #168dff;padding:10px 8px;position:sticky;top:0;z-index:20;box-shadow:0 5px 25px #008cff30;scrollbar-width:none}
+nav{display:flex;gap:7px;overflow-x:auto;background:#081525f5;padding:10px 8px;position:sticky;top:0;z-index:20}
 nav button{white-space:nowrap;background:#142a42;color:#d5e7fa;border:1px solid #244c70;border-radius:12px;padding:12px 15px;font-weight:bold}
-nav button.active{background:linear-gradient(135deg,#087bd1,#04c5e8);color:white;box-shadow:0 0 16px #00aaff66}
+nav button.active{background:linear-gradient(135deg,#087bd1,#04c5e8);color:white}
 main{max-width:950px;margin:auto;padding:16px 12px 35px}
-section{display:none}
-section.active{display:block}
-.card{background:linear-gradient(145deg,#132a43,#0a192b);border:1px solid #245078;border-radius:18px;padding:15px;margin-bottom:13px;box-shadow:0 8px 25px #0005,inset 0 1px #ffffff12;color:#edf5ff}
+section{display:none}section.active{display:block}
+.card{background:linear-gradient(145deg,#132a43,#0a192b);border:1px solid #245078;border-radius:18px;padding:15px;margin-bottom:13px;box-shadow:0 8px 25px #0005;color:#edf5ff}
 h2{font-size:17px;margin:0 0 14px;color:#62caff}
 h3{font-size:14px;color:#f5ca62;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .stat{background:linear-gradient(145deg,#193a5b,#0b1c30);border:1px solid #2678ad;border-radius:15px;padding:14px;min-width:0}
-.stat:nth-child(4n+1){border-color:#d6a53c}
-.stat:nth-child(4n+2){border-color:#00c7ed}
-.stat:nth-child(4n+3){border-color:#9364ff}
-.stat:nth-child(4n){border-color:#21d99b}
 .stat small{display:block;color:#a9c1d9;margin-bottom:8px}
-.stat strong{font-size:16px;color:white;overflow-wrap:anywhere}
+.stat strong{font-size:15px;color:white;overflow-wrap:anywhere}
 label{display:block;margin:10px 0 5px;color:#c8e3ff;font-weight:bold;font-size:12px}
 input,select,textarea{width:100%;padding:11px;background:#091a2c;color:white;border:1px solid #315779;border-radius:11px;font:inherit}
-input:focus,select:focus,textarea:focus{outline:2px solid #08bce9;border-color:#08bce9}
 textarea{min-height:65px}
 button{cursor:pointer;font:inherit}
-.btn{background:linear-gradient(135deg,#087bd1,#07549a);color:white;border:1px solid #39baff;border-radius:11px;padding:12px 17px;margin-top:10px;box-shadow:0 4px 14px #008cff30}
+.btn{background:linear-gradient(135deg,#087bd1,#07549a);color:white;border:1px solid #39baff;border-radius:11px;padding:12px 17px;margin-top:10px}
 .btn.gold{background:linear-gradient(135deg,#ffdc75,#d99b25);color:#182337;border:0}
 .btn.red{background:#a92d48;border:0}
 .btn.green{background:#087b55;border:0}
@@ -59,28 +41,19 @@ button{cursor:pointer;font:inherit}
 .calendar-head button{background:#132b44;color:#eaf4ff;border:1px solid #315779;border-radius:10px;padding:9px 13px}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
 .dayname{text-align:center;color:#a9c1d9;font-size:11px;padding:6px 0}
-.day{min-height:42px;border:1px solid #315779;border-radius:10px;background:#132b44;color:#eaf4ff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px}
-.day.selected{background:#087bd1;border-color:#36caff}
+.day{min-height:42px;border:1px solid #315779;border-radius:10px;background:#132b44;color:#eaf4ff;display:flex;align-items:center;justify-content:center}
+.day.selected{background:#087bd1}
 .day.today{border:2px solid #f3bd45}
 .day.haswork:after{content:"";width:6px;height:6px;border-radius:50%;background:#19d98b}
-.day.selected.haswork:after{background:white}
 .day.blank{border:0;background:transparent}
 hr{border:0;border-top:1px solid #29445e;margin:14px 0}
 footer{text-align:center;padding:20px;color:#829bb5;font-size:11px}
 @media(min-width:650px){.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
-@media(max-width:500px){header h1{font-size:25px}.stat{padding:11px}.stat strong{font-size:14px}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand">
-<svg viewBox="0 0 64 64" width="48" height="48">
-<path d="M8 28 L32 8 L56 28" fill="none" stroke="#ffd36b" stroke-width="4" stroke-linecap="round"/>
-<path d="M18 28 V52 H46 V28" fill="none" stroke="#ffd36b" stroke-width="4"/>
-<path d="M26 42 L38 30 M34 28 L40 34" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-</svg>
 <h1>اوستا یار</h1>
-</div>
 <p>سامانه مدیریت استادکار، نیروها و پروژه‌ها</p>
 </header>
 <nav>
@@ -91,25 +64,24 @@ footer{text-align:center;padding:20px;color:#829bb5;font-size:11px}
 <button data-tab="payments">پرداخت‌ها</button>
 <button data-tab="finance">مالی پروژه‌ها</button>
 <button data-tab="reports">گزارش حساب</button>
+<button data-tab="settings">تنظیمات حسابداری</button>
 <button data-tab="backup">پشتیبان</button>
 </nav>
 <main>
+
 <section id="home" class="active">
-<div class="card">
-<h2>داشبورد مدیریت</h2>
+<div class="card"><h2>داشبورد مدیریت</h2>
 <div class="grid">
 <div class="stat"><small>تعداد نیروها</small><strong id="sWorkers">۰</strong></div>
 <div class="stat"><small>تعداد پروژه‌ها</small><strong id="sProjects">۰</strong></div>
 <div class="stat"><small>مجموع پرداختی نیروها</small><strong id="sPaid">۰</strong></div>
 <div class="stat"><small>روزهای کارکرد</small><strong id="sDays">۰</strong></div>
-</div>
-</div>
+</div></div>
 <div class="card"><h2>وضعیت مالی پروژه‌ها</h2><div id="homeFinance"></div></div>
 </section>
 
 <section id="workers">
-<div class="card">
-<h2>ثبت نیروی جدید</h2>
+<div class="card"><h2>ثبت نیروی جدید</h2>
 <div class="formgrid">
 <div><label>نام و نام خانوادگی</label><input id="wName"></div>
 <div><label>نقش</label><select id="wRole"><option>شاگرد</option><option>استادکار</option><option>پیمانکار</option></select></div>
@@ -122,8 +94,7 @@ footer{text-align:center;padding:20px;color:#829bb5;font-size:11px}
 </section>
 
 <section id="projects">
-<div class="card">
-<h2>ثبت پروژه جدید</h2>
+<div class="card"><h2>ثبت پروژه جدید</h2>
 <div class="formgrid">
 <div><label>نام پروژه</label><input id="pName"></div>
 <div><label>نام کارفرما</label><input id="pClient"></div>
@@ -147,12 +118,11 @@ footer{text-align:center;padding:20px;color:#829bb5;font-size:11px}
 <p class="muted">نقطه سبز یعنی در آن روز کارکرد ثبت شده است.</p>
 <label>تاریخ انتخاب‌شده</label><input id="aDate" readonly>
 </div>
-<div class="card">
-<h2>ثبت کارکرد نیرو</h2>
+<div class="card"><h2>ثبت کارکرد نیرو</h2>
 <label>پروژه</label><select id="aProject"></select>
 <label>نیرو</label><select id="aWorker"></select>
 <label>وضعیت کارکرد</label>
-<select id="aStatus"><option value="1">روز کامل</option><option value=".5">نیم‌روز</option><option value="0">غیبت</option><option value="1.5">یک و نیم روز</option><option value="2">دو روز</option></select>
+<select id="aStatus"><option value="1">روز کامل</option><option value=".5">نیم‌روز</option><option value="0">غیبت</option></select>
 <label>اضافه‌کاری (ساعت)</label><input id="aOvertime" type="number" min="0" value="0">
 <label>توضیحات</label><input id="aDesc">
 <button class="btn gold" onclick="addAttendance()">ثبت کارکرد</button>
@@ -161,8 +131,7 @@ footer{text-align:center;padding:20px;color:#829bb5;font-size:11px}
 </section>
 
 <section id="payments">
-<div class="card">
-<h2>ثبت پرداخت، مساعده یا تسویه</h2>
+<div class="card"><h2>ثبت پرداخت، مساعده یا تسویه</h2>
 <label>نیرو</label><select id="payWorker"></select>
 <label>تاریخ</label><input id="payDate" type="date">
 <label>نوع پرداخت</label>
@@ -176,27 +145,22 @@ footer{text-align:center;padding:20px;color:#829bb5;font-size:11px}
 </section>
 
 <section id="finance">
-<div class="card">
-<h2>ثبت دریافتی از کارفرما</h2>
+<div class="card"><h2>ثبت دریافتی از کارفرما</h2>
 <label>پروژه</label><select id="rProject"></select>
 <label>تاریخ</label><input id="rDate" type="date">
 <label>مبلغ دریافتی (تومان)</label><input id="rAmount" type="number" min="0">
-<label>شرح دریافتی</label><input id="rDesc" placeholder="مثلاً پیش‌پرداخت">
+<label>شرح دریافتی</label><input id="rDesc">
 <button class="btn gold" onclick="addReceipt()">ثبت دریافتی</button>
 </div>
-<div class="card">
-<h2>ثبت هزینه پروژه</h2>
+<div class="card"><h2>ثبت هزینه پروژه</h2>
 <label>پروژه</label><select id="eProject"></select>
 <label>تاریخ</label><input id="eDate" type="date">
-<label>نوع هزینه</label>
-<select id="eType"><option value="مصالح">خرید مصالح</option><option value="ایاب‌وذهاب">ایاب‌وذهاب</option><option value="متفرقه">هزینه متفرقه</option></select>
+<label>نوع هزینه</label><select id="eType"><option>مصالح</option><option>ایاب‌وذهاب</option><option>متفرقه</option></select>
 <label>مبلغ هزینه (تومان)</label><input id="eAmount" type="number" min="0">
-<label>شرح هزینه</label><input id="eDesc" placeholder="مثلاً خرید بتونه یا پیچ">
+<label>شرح هزینه</label><input id="eDesc">
 <button class="btn gold" onclick="addExpense()">ثبت هزینه</button>
-<p class="muted">دستمزد نیروها از حضور و غیاب محاسبه می‌شود.</p>
 </div>
-<div class="card">
-<h2>گزارش سود و زیان پروژه</h2>
+<div class="card"><h2>گزارش سود و زیان پروژه</h2>
 <label>انتخاب پروژه</label><select id="financeProject" onchange="renderFinance()"></select>
 <div id="financeResult"></div>
 </div>
@@ -205,38 +169,47 @@ footer{text-align:center;padding:20px;color:#829bb5;font-size:11px}
 </section>
 
 <section id="reports">
-<div class="card">
-<h2>گزارش حساب نیروها</h2>
-<label>انتخاب نیرو</label><select id="reportWorker" onchange="renderReport()"></select><div id="reportResult"></div>
+<div class="card"><h2>گزارش حساب نیروها</h2>
+<label>انتخاب نیرو</label><select id="reportWorker" onchange="renderReport()"></select>
+<div id="reportResult"></div>
 <button class="btn gold" onclick="printWorkerSettlement()">چاپ و دریافت PDF تسویه</button>
-<button class="btn gold" onclick="printWorkerSettlement()">چاپ و دریافت PDF تسویه</button>
+</div>
+</section>
+
+<section id="settings">
+<div class="card"><h2>تنظیمات محاسبه دستمزد</h2>
+<label>تعداد ساعت یک روز کامل</label><input id="fullDayHours" type="number" min="1" step=".5">
+<label>مبلغ هر ساعت اضافه‌کاری (تومان)</label><input id="overtimeRate" type="number" min="0">
+<button class="btn gold" onclick="saveSettings()">ذخیره تنظیمات</button>
+<p class="muted">این تنظیمات برای کارکردهای جدید اعمال می‌شوند. کارکردهای قبلی با نرخ ثبت‌شده خودشان محاسبه می‌شوند.</p>
 </div>
 </section>
 
 <section id="backup">
-<div class="card">
-<h2>پشتیبان‌گیری اطلاعات</h2>
+<div class="card"><h2>پشتیبان‌گیری اطلاعات</h2>
 <p class="muted">برای نگهداری اطلاعات، فایل پشتیبان دانلود کن.</p>
 <button class="btn green" onclick="exportData()">دانلود فایل پشتیبان</button>
-<hr>
-<h3>بازیابی اطلاعات از فایل</h3>
+<hr><h3>بازیابی اطلاعات از فایل</h3>
 <input type="file" id="backupFile" accept=".json,application/json">
 <button class="btn" onclick="importData()">بازیابی فایل پشتیبان</button>
 </div>
-<div class="card">
-<h2>نکته مهم</h2>
-<p class="muted">اطلاعات در حافظه همین مرورگر ذخیره می‌شود. برای انتقال اطلاعات به گوشی دیگر، از پشتیبان‌گیری استفاده کن.</p>
-</div>
+<div class="card"><h2>نکته مهم</h2><p class="muted">اطلاعات در حافظه همین مرورگر ذخیره می‌شود. برای انتقال اطلاعات به گوشی دیگر، از پشتیبان‌گیری استفاده کن.</p></div>
 </section>
 </main>
 <footer>اوستا یار | نسخه آفلاین</footer>
-
-<script>
-const KEY='ostayar_local_v1';
-let db={workers:[],projects:[],attendance:[],payments:[],receipts:[],expenses:[]};
+<script>const KEY='ostayar_local_v1';
+let db={workers:[],projects:[],attendance:[],payments:[],receipts:[],expenses:[],settings:{fullDayHours:8,overtimeRate:0}};
 try{
  const old=JSON.parse(localStorage.getItem(KEY)||'{}');
- for(const k of Object.keys(db))db[k]=Array.isArray(old[k])?old[k]:[];
+ for(const k of ['workers','projects','attendance','payments','receipts','expenses'])
+ db[k]=Array.isArray(old[k])?old[k]:[];
+ db.settings={fullDayHours:8,overtimeRate:0,...(old.settings||{})};
+ db.attendance.forEach(a=>{
+  const w=db.workers.find(x=>x.id===a.workerId);
+  if(a.wageAtTime===undefined)a.wageAtTime=Number(w?.wage)||0;
+  if(a.overtimeRateAtTime===undefined)a.overtimeRateAtTime=0;
+  if(a.fullDayHoursAtTime===undefined)a.fullDayHoursAtTime=db.settings.fullDayHours;
+ });
 }catch(e){}
 let selectedDate=new Date(),viewYear=0,viewMonth=0;
 const $=id=>document.getElementById(id);
@@ -264,6 +237,9 @@ function toJalaliText(s){
  const p=jalaliParts(d);
  return p.year+'/'+p.month+'/'+p.day;
 }
+function workPay(a){
+ return Number(a.status||0)*Number(a.wageAtTime||0)+Number(a.overtime||0)*Number(a.overtimeRateAtTime||0);
+}
 function showTab(id){
  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active',s.id===id));
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
@@ -272,19 +248,40 @@ function showTab(id){
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 
 function addWorker(){
- const name=val('wName');if(!name)return alert('نام نیرو را وارد کن');
+ const name=val('wName');
+ if(!name)return alert('نام نیرو را وارد کن');
  db.workers.push({id:uid(),name,role:val('wRole'),wage:num('wWage'),phone:val('wPhone')});
  save();$('wName').value='';$('wWage').value='';$('wPhone').value='';render();
 }
+function editWage(id){
+ const w=db.workers.find(x=>x.id===id);
+ if(!w)return;
+ const v=prompt('مزد روزانه جدید را به تومان وارد کن',w.wage);
+ if(v===null)return;
+ const wage=Number(v);
+ if(!Number.isFinite(wage)||wage<0)return alert('مبلغ معتبر وارد کن');
+ w.wage=wage;save();render();
+}
 function addProject(){
- const name=val('pName');if(!name)return alert('نام پروژه را وارد کن');
+ const name=val('pName');
+ if(!name)return alert('نام پروژه را وارد کن');
  db.projects.push({id:uid(),name,client:val('pClient'),amount:num('pAmount'),description:val('pDesc')});
  save();$('pName').value='';$('pClient').value='';$('pAmount').value='';$('pDesc').value='';render();
 }
 function addAttendance(){
- const w=db.workers.find(x=>x.id===$('aWorker').value),p=db.projects.find(x=>x.id===$('aProject').value);
+ const w=db.workers.find(x=>x.id===$('aWorker').value);
+ const p=db.projects.find(x=>x.id===$('aProject').value);
  if(!w||!p)return alert('ابتدا نیرو و پروژه را انتخاب کن');
- db.attendance.push({id:uid(),date:val('aDate'),workerId:w.id,projectId:p.id,status:num('aStatus'),overtime:num('aOvertime'),description:val('aDesc')});
+ const overtime=num('aOvertime');
+ if(overtime<0)return alert('ساعت اضافه‌کاری معتبر نیست');
+ db.attendance.push({
+  id:uid(),date:val('aDate'),workerId:w.id,projectId:p.id,
+  status:num('aStatus'),overtime,
+  description:val('aDesc'),
+  wageAtTime:Number(w.wage)||0,
+  overtimeRateAtTime:Number(db.settings.overtimeRate)||0,
+  fullDayHoursAtTime:Number(db.settings.fullDayHours)||8
+ });
  save();$('aDesc').value='';$('aOvertime').value='0';render();
 }
 function addPayment(){
@@ -308,6 +305,13 @@ function addExpense(){
  db.expenses.push({id:uid(),projectId:p.id,date:val('eDate'),type:val('eType'),amount:num('eAmount'),description:val('eDesc')});
  save();$('eAmount').value='';$('eDesc').value='';render();
 }
+function saveSettings(){
+ const hours=num('fullDayHours'),rate=num('overtimeRate');
+ if(hours<=0||rate<0)return alert('مقادیر تنظیمات معتبر نیستند');
+ db.settings.fullDayHours=hours;
+ db.settings.overtimeRate=rate;
+ save();alert('تنظیمات ذخیره شد');
+}
 function removeItem(type,id){
  if(!confirm('این مورد حذف شود؟'))return;
  db[type]=db[type].filter(x=>x.id!==id);save();render();
@@ -323,6 +327,7 @@ function renderWorkers(){
  $('workerList').innerHTML=db.workers.length?db.workers.map(w=>`
  <div class="item"><strong>${safe(w.name)}</strong> (${safe(w.role)})
  <div class="muted">مزد روزانه: ${money(w.wage)} | تماس: ${safe(w.phone||'-')}</div>
+ <button class="btn" onclick="editWage('${w.id}')">تغییر مزد روزانه</button>
  <button class="btn red" onclick="removeItem('workers','${w.id}')">حذف نیرو</button></div>`).join(''):'<div class="empty">هنوز نیرویی ثبت نشده است.</div>';
 }
 function renderProjects(){
@@ -337,6 +342,7 @@ function renderAttendance(){
  <div class="item"><strong>${safe(workerName(a.workerId))}</strong>
  <div class="muted">${safe(projectName(a.projectId))} | ${safe(toJalaliText(a.date))}</div>
  کارکرد: ${fa(a.status)} روز | اضافه‌کاری: ${fa(a.overtime)} ساعت
+ <br>مبلغ این کارکرد: ${money(workPay(a))}
  <button class="btn red" onclick="removeItem('attendance','${a.id}')">حذف</button></div>`).join(''):'<div class="empty">کارکردی ثبت نشده است.</div>';
 }
 function renderPayments(){
@@ -349,10 +355,7 @@ function renderPayments(){
 function projectTotals(id){
  const receipts=db.receipts.filter(x=>x.projectId===id).reduce((s,x)=>s+Number(x.amount||0),0);
  const expenses=db.expenses.filter(x=>x.projectId===id).reduce((s,x)=>s+Number(x.amount||0),0);
- const wages=db.attendance.filter(x=>x.projectId===id).reduce((s,a)=>{
-  const w=db.workers.find(z=>z.id===a.workerId);
-  return s+(Number(w?.wage)||0)*(Number(a.status)||0);
- },0);
+ const wages=db.attendance.filter(x=>x.projectId===id).reduce((s,a)=>s+workPay(a),0);
  const totalCost=expenses+wages,p=db.projects.find(x=>x.id===id);
  return{receipts,expenses,wages,totalCost,profit:receipts-totalCost,remaining:Number(p?.amount||0)-receipts};
 }
@@ -361,16 +364,15 @@ function renderFinance(){
  if(!id){box.innerHTML='<div class="empty">یک پروژه انتخاب کن.</div>';return}
  const p=db.projects.find(x=>x.id===id);if(!p){box.innerHTML='';return}
  const t=projectTotals(id);
- box.innerHTML=`
- <h3>${safe(p.name)}</h3><div class="grid">
+ box.innerHTML=`<h3>${safe(p.name)}</h3><div class="grid">
  <div class="stat"><small>مبلغ قرارداد</small><strong>${money(p.amount)}</strong></div>
  <div class="stat"><small>دریافتی کارفرما</small><strong>${money(t.receipts)}</strong></div>
  <div class="stat"><small>مانده قرارداد</small><strong>${money(t.remaining)}</strong></div>
- <div class="stat"><small>هزینه مصالح و متفرقه</small><strong>${money(t.expenses)}</strong></div>
- <div class="stat"><small>دستمزد نیروها</small><strong>${money(t.wages)}</strong></div>
+ <div class="stat"><small>هزینه‌های دیگر</small><strong>${money(t.expenses)}</strong></div>
+ <div class="stat"><small>دستمزد نیروها با اضافه‌کاری</small><strong>${money(t.wages)}</strong></div>
  <div class="stat"><small>مجموع هزینه‌ها</small><strong>${money(t.totalCost)}</strong></div>
- <div class="stat"><small>سود / زیان نقدی تا امروز</small><strong>${money(t.profit)}</strong></div></div>
- <p class="muted">سود فعلی = دریافتی واقعی منهای هزینه‌های ثبت‌شده و دستمزد کارکرد.</p>`;
+ <div class="stat"><small>سود / زیان نقدی</small><strong>${money(t.profit)}</strong></div></div>
+ <p class="muted">سود فعلی = دریافتی واقعی منهای هزینه‌ها و دستمزد کارکرد.</p>`;
 }
 function renderFinanceLists(){
  $('receiptList').innerHTML=db.receipts.length?db.receipts.slice().reverse().map(r=>`
@@ -384,207 +386,51 @@ function renderFinanceLists(){
  ${safe(e.description||'هزینه')} - ${money(e.amount)}
  <button class="btn red" onclick="removeItem('expenses','${e.id}')">حذف</button></div>`).join(''):'<div class="empty">هزینه‌ای ثبت نشده است.</div>';
 }
+function workerTotals(id){
+ const works=db.attendance.filter(a=>a.workerId===id);
+ const days=works.reduce((s,a)=>s+Number(a.status||0),0);
+ const earned=works.reduce((s,a)=>s+workPay(a),0);
+ const paid=db.payments.filter(p=>p.workerId===id).reduce((s,p)=>s+Number(p.amount||0),0);
+ return{works,days,earned,paid,balance:earned-paid};
+}
 function renderReport(){
  const id=$('reportWorker').value,box=$('reportResult');
  if(!id){box.innerHTML='<p class="empty">یک نیرو انتخاب کن.</p>';return}
- const w=db.workers.find(x=>x.id===id);if(!w){box.innerHTML='';return}
- const works=db.attendance.filter(a=>a.workerId===id);
- const days=works.reduce((s,a)=>s+(Number(a.status)||0),0);
- const earned=days*(Number(w.wage)||0);
- const paid=db.payments.filter(p=>p.workerId===id).reduce((s,p)=>s+(Number(p.amount)||0),0);
+ const t=workerTotals(id);
  box.innerHTML=`<div class="grid">
- <div class="stat"><small>روز کارکرد</small><strong>${fa(days)}</strong></div>
- <div class="stat"><small>دستمزد محاسبه‌شده</small><strong>${money(earned)}</strong></div>
- <div class="stat"><small>مجموع مساعده و پرداختی</small><strong>${money(paid)}</strong></div>
- <div class="stat"><small>مانده حساب نیرو</small><strong>${money(earned-paid)}</strong></div>
+ <div class="stat"><small>روز کارکرد</small><strong>${fa(t.days)}</strong></div>
+ <div class="stat"><small>دستمزد و اضافه‌کاری</small><strong>${money(t.earned)}</strong></div>
+ <div class="stat"><small>مجموع پرداختی و مساعده</small><strong>${money(t.paid)}</strong></div>
+ <div class="stat"><small>مانده حساب نیرو</small><strong>${money(t.balance)}</strong></div>
  </div><p class="muted">مانده مثبت یعنی طلب نیرو؛ مانده منفی یعنی پرداختی بیشتر از دستمزد ثبت‌شده است.</p>`;
-}function printWorkerSettlement(){
+}
+function printWorkerSettlement(){
  const id=$('reportWorker').value;
  if(!id)return alert('ابتدا یک نیرو انتخاب کن');
-
  const w=db.workers.find(x=>x.id===id);
  if(!w)return alert('نیرو پیدا نشد');
-
- const works=db.attendance.filter(a=>a.workerId===id);
+ const t=workerTotals(id);
+ const workRows=t.works.map(a=>`
+ <tr><td>${safe(toJalaliText(a.date))}</td><td>${safe(projectName(a.projectId))}</td>
+ <td>${fa(a.status)} روز</td><td>${fa(a.overtime||0)} ساعت</td><td>${money(workPay(a))}</td></tr>`).join('');
  const payments=db.payments.filter(p=>p.workerId===id);
-
- const days=works.reduce((s,a)=>s+(Number(a.status)||0),0);
- const earned=days*(Number(w.wage)||0);
- const paid=payments.reduce((s,p)=>s+(Number(p.amount)||0),0);
- const balance=earned-paid;
-
- const workRows=works.map(a=>`
- <tr>
- <td>${safe(toJalaliText(a.date))}</td>
- <td>${safe(projectName(a.projectId))}</td>
- <td>${fa(a.status)} روز</td>
- <td>${fa(a.overtime||0)} ساعت</td>
- </tr>`).join('');
-
  const payRows=payments.map(p=>`
- <tr>
- <td>${safe(toJalaliText(p.date))}</td>
- <td>${safe(p.type)}</td>
- <td>${money(p.amount)}</td>
- <td>${safe(p.description||'-')}</td>
- </tr>`).join('');
-
+ <tr><td>${safe(toJalaliText(p.date))}</td><td>${safe(p.type)}</td><td>${money(p.amount)}</td><td>${safe(p.description||'-')}</td></tr>`).join('');
  const win=window.open('','_blank');
  if(!win)return alert('اجازه باز شدن پنجره چاپ را بده');
-
  win.document.open();
- win.document.write(`
- <!DOCTYPE html>
- <html lang="fa" dir="rtl">
- <head>
- <meta charset="UTF-8">
- <title>تسویه حساب ${safe(w.name)}</title>
- <style>
- body{font-family:Tahoma,Arial;padding:25px;color:#222;direction:rtl}
- h2{text-align:center;color:#173b5b}
- h3{margin-top:25px;color:#173b5b}
- .info{line-height:2.5;border:1px solid #aaa;padding:12px}
- table{width:100%;border-collapse:collapse;margin-top:12px}
- th,td{border:1px solid #999;padding:9px;text-align:center;font-size:12px}
- th{background:#e8eef4}
- .total{margin-top:20px;padding:15px;border:2px solid #173b5b;line-height:2.5}
- .sign{display:flex;justify-content:space-between;margin-top:75px}
- .sign div{width:40%;text-align:center;line-height:3}
- @media print{body{padding:10px}}
- </style>
- </head>
- <body>
- <h2>اوستا یار | برگه تسویه حساب کارگر</h2>
- <div class="info">
- نام کارگر: ${safe(w.name)}<br>
- نقش: ${safe(w.role)}<br>
- شماره تماس: ${safe(w.phone||'-')}<br>
- تاریخ صدور: ${safe(today())}
- </div>
-
- <h3>گزارش کارکرد</h3>
- <table>
- <tr><th>تاریخ</th><th>پروژه</th><th>کارکرد</th><th>اضافه‌کاری</th></tr>
- ${workRows||'<tr><td colspan="4">کارکردی ثبت نشده است</td></tr>'}
- </table>
-
- <h3>سوابق پرداخت و مساعده</h3>
- <table>
- <tr><th>تاریخ</th><th>نوع</th><th>مبلغ</th><th>توضیحات</th></tr>
- ${payRows||'<tr><td colspan="4">پرداختی ثبت نشده است</td></tr>'}
- </table>
-
- <div class="total">
- جمع روزهای کارکرد: ${fa(days)} روز<br>
- مجموع دستمزد: ${money(earned)}<br>
- مجموع پرداختی و مساعده: ${money(paid)}<br>
- <strong>مانده حساب: ${money(balance)}</strong><br>
- ${balance>0?'طلب کارگر':balance<0?'اضافه پرداخت به کارگر':'حساب تسویه است'}
- </div>
-
- <div class="sign">
- <div>امضای کارگر<br>اثر انگشت</div>
- <div>امضای استادکار<br>آلتین کناف سراب</div>
- </div>
- </body>
- </html>
- `);
- win.document.close();
- setTimeout(()=>{win.focus();win.print()},700);
- }function printWorkerSettlement(){
- const id=$('reportWorker').value;
- if(!id)return alert('ابتدا یک نیرو انتخاب کن');
-
- const w=db.workers.find(x=>x.id===id);
- if(!w)return alert('نیرو پیدا نشد');
-
- const works=db.attendance.filter(a=>a.workerId===id);
- const payments=db.payments.filter(p=>p.workerId===id);
-
- const days=works.reduce((s,a)=>s+(Number(a.status)||0),0);
- const earned=days*(Number(w.wage)||0);
- const paid=payments.reduce((s,p)=>s+(Number(p.amount)||0),0);
- const balance=earned-paid;
-
- const workRows=works.map(a=>`
- <tr>
- <td>${safe(toJalaliText(a.date))}</td>
- <td>${safe(projectName(a.projectId))}</td>
- <td>${fa(a.status)} روز</td>
- <td>${fa(a.overtime||0)} ساعت</td>
- </tr>`).join('');
-
- const payRows=payments.map(p=>`
- <tr>
- <td>${safe(toJalaliText(p.date))}</td>
- <td>${safe(p.type)}</td>
- <td>${money(p.amount)}</td>
- <td>${safe(p.description||'-')}</td>
- </tr>`).join('');
-
- const win=window.open('','_blank');
- if(!win)return alert('اجازه باز شدن پنجره چاپ را بده');
-
- win.document.open();
- win.document.write(`
- <!DOCTYPE html>
- <html lang="fa" dir="rtl">
- <head>
- <meta charset="UTF-8">
- <title>تسویه حساب ${safe(w.name)}</title>
- <style>
- body{font-family:Tahoma,Arial;padding:25px;color:#222;direction:rtl}
- h2{text-align:center;color:#173b5b}
- h3{margin-top:25px;color:#173b5b}
- .info{line-height:2.5;border:1px solid #aaa;padding:12px}
- table{width:100%;border-collapse:collapse;margin-top:12px}
- th,td{border:1px solid #999;padding:9px;text-align:center;font-size:12px}
- th{background:#e8eef4}
- .total{margin-top:20px;padding:15px;border:2px solid #173b5b;line-height:2.5}
- .sign{display:flex;justify-content:space-between;margin-top:75px}
- .sign div{width:40%;text-align:center;line-height:3}
- @media print{body{padding:10px}}
- </style>
- </head>
- <body>
- <h2>اوستا یار | برگه تسویه حساب کارگر</h2>
- <div class="info">
- نام کارگر: ${safe(w.name)}<br>
- نقش: ${safe(w.role)}<br>
- شماره تماس: ${safe(w.phone||'-')}<br>
- تاریخ صدور: ${safe(today())}
- </div>
-
- <h3>گزارش کارکرد</h3>
- <table>
- <tr><th>تاریخ</th><th>پروژه</th><th>کارکرد</th><th>اضافه‌کاری</th></tr>
- ${workRows||'<tr><td colspan="4">کارکردی ثبت نشده است</td></tr>'}
- </table>
-
- <h3>سوابق پرداخت و مساعده</h3>
- <table>
- <tr><th>تاریخ</th><th>نوع</th><th>مبلغ</th><th>توضیحات</th></tr>
- ${payRows||'<tr><td colspan="4">پرداختی ثبت نشده است</td></tr>'}
- </table>
-
- <div class="total">
- جمع روزهای کارکرد: ${fa(days)} روز<br>
- مجموع دستمزد: ${money(earned)}<br>
- مجموع پرداختی و مساعده: ${money(paid)}<br>
- <strong>مانده حساب: ${money(balance)}</strong><br>
- ${balance>0?'طلب کارگر':balance<0?'اضافه پرداخت به کارگر':'حساب تسویه است'}
- </div>
-
- <div class="sign">
- <div>امضای کارگر<br>اثر انگشت</div>
- <div>امضای استادکار<br>آلتین کناف سراب</div>
- </div>
- </body>
- </html>
- `);
- win.document.close();
- setTimeout(()=>{win.focus();win.print()},700);
- }
+ win.document.write(`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>تسویه ${safe(w.name)}</title>
+ <style>body{font-family:Tahoma;padding:25px;color:#222;direction:rtl}h2{text-align:center;color:#173b5b}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #999;padding:9px;text-align:center;font-size:12px}th{background:#e8eef4}.total{margin-top:20px;padding:15px;border:2px solid #173b5b;line-height:2.5}.sign{display:flex;justify-content:space-between;margin-top:75px}.sign div{width:40%;text-align:center;line-height:3}</style></head><body>
+ <h2>اوستا یار | برگه تسویه حساب</h2>
+ نام نیرو: ${safe(w.name)}<br>نقش: ${safe(w.role)}<br>تاریخ صدور: ${safe(today())}
+ <h3>گزارش کارکرد</h3><table><tr><th>تاریخ</th><th>پروژه</th><th>کارکرد</th><th>اضافه‌کاری</th><th>مبلغ</th></tr>
+ ${workRows||'<tr><td colspan="5">کارکردی ثبت نشده است</td></tr>'}</table>
+ <h3>پرداخت و مساعده</h3><table><tr><th>تاریخ</th><th>نوع</th><th>مبلغ</th><th>توضیحات</th></tr>
+ ${payRows||'<tr><td colspan="4">پرداختی ثبت نشده است</td></tr>'}</table>
+ <div class="total">مجموع روز کارکرد: ${fa(t.days)}<br>مجموع دستمزد و اضافه‌کاری: ${money(t.earned)}<br>مجموع پرداختی: ${money(t.paid)}<br><strong>مانده حساب: ${money(t.balance)}</strong><br>${t.balance>0?'طلب نیرو':t.balance<0?'اضافه پرداخت':'حساب تسویه است'}</div>
+ <div class="sign"><div>امضای نیرو</div><div>امضای استادکار</div></div></body></html>`);
+ win.document.close();setTimeout(()=>{win.focus();win.print()},700);
+}
 function findJalaliDay(y,m,d){
  const start=new Date(Date.UTC(y+621,0,1,12));
  for(let i=0;i<400;i++){
@@ -604,13 +450,11 @@ function renderCalendar(){
  let html=names.map(n=>`<div class="dayname">${n}</div>`).join('');
  for(let i=0;i<offset;i++)html+='<div class="day blank"></div>';
  for(let d=1;d<=days;d++){
-  const date=new Date(first.getTime()+(d-1)*86400000);
-  const key=dateKey(date);
+  const date=new Date(first.getTime()+(d-1)*86400000),key=dateKey(date);
   const has=db.attendance.some(a=>a.date===key);
   html+=`<button class="day ${key===dateKey(selectedDate)?'selected':''} ${key===today()?'today':''} ${has?'haswork':''}" onclick="selectDay('${key}')">${fa(d)}</button>`;
  }
- $('calendar').innerHTML=html;
- $('aDate').value=dateKey(selectedDate);
+ $('calendar').innerHTML=html;$('aDate').value=dateKey(selectedDate);
 }
 function selectDay(key){
  const [y,m,d]=key.split('/').map(Number);
@@ -641,6 +485,8 @@ function render(){
  fillSelect('reportWorker',db.workers,'انتخاب نیرو');
  renderWorkers();renderProjects();renderAttendance();renderPayments();
  renderFinanceLists();renderFinance();renderReport();renderCalendar();renderHome();
+ $('fullDayHours').value=db.settings.fullDayHours;
+ $('overtimeRate').value=db.settings.overtimeRate;
 }
 function exportData(){
  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
@@ -648,14 +494,17 @@ function exportData(){
  a.href=url;a.download='ostayar-backup.json';a.click();URL.revokeObjectURL(url);
 }
 function importData(){
- const file=$('backupFile').files[0];if(!file)return alert('ابتدا فایل پشتیبان را انتخاب کن');
+ const file=$('backupFile').files[0];
+ if(!file)return alert('ابتدا فایل پشتیبان را انتخاب کن');
  const reader=new FileReader();
  reader.onload=()=>{
   try{
    const data=JSON.parse(reader.result);
-   for(const k of Object.keys(db))if(!Array.isArray(data[k]))throw Error();
+   for(const k of ['workers','projects','attendance','payments','receipts','expenses'])
+    if(!Array.isArray(data[k]))throw Error();
    if(!confirm('اطلاعات فعلی با اطلاعات فایل جایگزین شود؟'))return;
-   db=data;save();render();alert('بازیابی اطلاعات انجام شد');
+   db={...db,...data,settings:{fullDayHours:8,overtimeRate:0,...(data.settings||{})}};
+   save();render();alert('بازیابی اطلاعات انجام شد');
   }catch(e){alert('فایل پشتیبان معتبر نیست')}
  };
  reader.readAsText(file);
