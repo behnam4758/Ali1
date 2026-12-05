@@ -133,7 +133,7 @@ footer{text-align:center;padding:20px;color:#829bb5;font-size:11px}
 <section id="payments">
 <div class="card"><h2>ثبت پرداخت، مساعده یا تسویه</h2>
 <label>نیرو</label><select id="payWorker"></select>
-<label>تاریخ</label><input id="payDate" type="date">
+<label>تاریخ</label><input id="payDate" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۱۴">
 <label>نوع پرداخت</label>
 <select id="payType"><option value="پرداخت">پرداخت دستمزد</option><option value="مساعده">مساعده</option><option value="تسویه">تسویه حساب</option></select>
 <label>مبلغ (تومان)</label><input id="payAmount" type="number" min="0">
@@ -147,14 +147,14 @@ footer{text-align:center;padding:20px;color:#829bb5;font-size:11px}
 <section id="finance">
 <div class="card"><h2>ثبت دریافتی از کارفرما</h2>
 <label>پروژه</label><select id="rProject"></select>
-<label>تاریخ</label><input id="rDate" type="date">
+<label>تاریخ</label><input id="rDate" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۱۴">
 <label>مبلغ دریافتی (تومان)</label><input id="rAmount" type="number" min="0">
 <label>شرح دریافتی</label><input id="rDesc">
 <button class="btn gold" onclick="addReceipt()">ثبت دریافتی</button>
 </div>
 <div class="card"><h2>ثبت هزینه پروژه</h2>
 <label>پروژه</label><select id="eProject"></select>
-<label>تاریخ</label><input id="eDate" type="date">
+<label>تاریخ</label><input id="eDate" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۱۴">
 <label>نوع هزینه</label><select id="eType"><option>مصالح</option><option>ایاب‌وذهاب</option><option>متفرقه</option></select>
 <label>مبلغ هزینه (تومان)</label><input id="eAmount" type="number" min="0">
 <label>شرح هزینه</label><input id="eDesc">
