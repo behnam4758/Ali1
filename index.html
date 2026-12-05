@@ -555,9 +555,9 @@ function importData(){
  };
  reader.readAsText(file);
 }
-$('payDate').value=new Date().toISOString().slice(0,10);
-$('rDate').value=new Date().toISOString().slice(0,10);
-$('eDate').value=new Date().toISOString().slice(0,10);
+$('payDate').value=today();
+$('rDate').value=today();
+$('eDate').value=today();
 render();
 if('serviceWorker' in navigator){
  window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
