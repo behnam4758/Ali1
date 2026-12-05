@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -68,7 +69,6 @@ footer{text-align:center;padding:20px;color:#829bb5;font-size:11px}
 <button data-tab="backup">پشتیبان</button>
 </nav>
 <main>
-
 <section id="home" class="active">
 <div class="card"><h2>داشبورد مدیریت</h2>
 <div class="grid">
@@ -197,7 +197,9 @@ footer{text-align:center;padding:20px;color:#829bb5;font-size:11px}
 </section>
 </main>
 <footer>اوستا یار | نسخه آفلاین</footer>
-<script>const KEY='ostayar_local_v1';
+
+<script>
+const KEY='ostayar_local_v1';
 let db={workers:[],projects:[],attendance:[],payments:[],receipts:[],expenses:[],settings:{fullDayHours:8,overtimeRate:0}};
 try{
  const old=JSON.parse(localStorage.getItem(KEY)||'{}');
@@ -268,22 +270,55 @@ function addProject(){
  db.projects.push({id:uid(),name,client:val('pClient'),amount:num('pAmount'),description:val('pDesc')});
  save();$('pName').value='';$('pClient').value='';$('pAmount').value='';$('pDesc').value='';render();
 }
+
+/* ثبت کارکرد: یک رکورد برای هر نیرو، پروژه و تاریخ */
 function addAttendance(){
  const w=db.workers.find(x=>x.id===$('aWorker').value);
  const p=db.projects.find(x=>x.id===$('aProject').value);
  if(!w||!p)return alert('ابتدا نیرو و پروژه را انتخاب کن');
+
+ const date=val('aDate');
+ const status=num('aStatus');
  const overtime=num('aOvertime');
+
+ if(!date)return alert('تاریخ را انتخاب کن');
+ if(status<0||status>1)return alert('کارکرد معتبر نیست');
  if(overtime<0)return alert('ساعت اضافه‌کاری معتبر نیست');
- db.attendance.push({
-  id:uid(),date:val('aDate'),workerId:w.id,projectId:p.id,
-  status:num('aStatus'),overtime,
+
+ const existing=db.attendance.find(a=>
+  a.workerId===w.id && a.projectId===p.id && a.date===date
+ );
+
+ const otherDays=db.attendance
+  .filter(a=>a.workerId===w.id && a.date===date && a.projectId!==p.id)
+  .reduce((s,a)=>s+Number(a.status||0),0);
+
+ if(otherDays+status>1){
+  return alert('مجموع کارکرد این نیرو در این روز بیشتر از یک روز می‌شود. کارکرد پروژه‌ها را اصلاح کن.');
+ }
+
+ const record={
+  id:existing?.id||uid(),
+  date,workerId:w.id,projectId:p.id,status,overtime,
   description:val('aDesc'),
   wageAtTime:Number(w.wage)||0,
   overtimeRateAtTime:Number(db.settings.overtimeRate)||0,
   fullDayHoursAtTime:Number(db.settings.fullDayHours)||8
- });
- save();$('aDesc').value='';$('aOvertime').value='0';render();
+ };
+
+ if(existing){
+  Object.assign(existing,record);
+  alert('کارکرد قبلی این پروژه اصلاح شد.');
+ }else{
+  db.attendance.push(record);
+ }
+
+ save();
+ $('aDesc').value='';
+ $('aOvertime').value='0';
+ render();
 }
+
 function addPayment(){
  const w=db.workers.find(x=>x.id===$('payWorker').value);
  if(!w)return alert('ابتدا نیرو را انتخاب کن');
@@ -386,9 +421,15 @@ function renderFinanceLists(){
  ${safe(e.description||'هزینه')} - ${money(e.amount)}
  <button class="btn red" onclick="removeItem('expenses','${e.id}')">حذف</button></div>`).join(''):'<div class="empty">هزینه‌ای ثبت نشده است.</div>';
 }
+
+/* روزهای کاری هر تاریخ فقط یک بار محاسبه می‌شوند */
 function workerTotals(id){
  const works=db.attendance.filter(a=>a.workerId===id);
- const days=works.reduce((s,a)=>s+Number(a.status||0),0);
+ const daily={};
+ works.forEach(a=>{
+  daily[a.date]=(daily[a.date]||0)+Number(a.status||0);
+ });
+ const days=Object.values(daily).reduce((s,n)=>s+Math.min(1,n),0);
  const earned=works.reduce((s,a)=>s+workPay(a),0);
  const paid=db.payments.filter(p=>p.workerId===id).reduce((s,p)=>s+Number(p.amount||0),0);
  return{works,days,earned,paid,balance:earned-paid};
@@ -469,7 +510,12 @@ function renderHome(){
  $('sWorkers').textContent=fa(db.workers.length);
  $('sProjects').textContent=fa(db.projects.length);
  $('sPaid').textContent=money(db.payments.reduce((s,p)=>s+Number(p.amount||0),0));
- $('sDays').textContent=fa(db.attendance.reduce((s,a)=>s+Number(a.status||0),0));
+ const daily={};
+ db.attendance.forEach(a=>{
+  daily[a.date]=(daily[a.date]||0)+Number(a.status||0);
+ });
+ const totalDays=Object.values(daily).reduce((s,n)=>s+Math.min(1,n),0);
+ $('sDays').textContent=fa(totalDays);
  $('homeFinance').innerHTML=db.projects.length?db.projects.map(p=>{
  const t=projectTotals(p.id);
  return `<div class="item"><strong>${safe(p.name)}</strong><div class="muted">دریافتی: ${money(t.receipts)} | هزینه: ${money(t.totalCost)} | سود/زیان: ${money(t.profit)}</div></div>`;
