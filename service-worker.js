@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "ostayar-offline-v5";
+const CACHE_NAME = "ostayar-offline-v6";
 
 const FILES_TO_CACHE = [
   "/Ali1/",
