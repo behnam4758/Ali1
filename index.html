@@ -116,7 +116,60 @@ main button:not(nav button){
 }
 main button:active{opacity:.8}
 hr{border-color:#e1e9ef !important}
-footer{color:#668093 !important}</style>
+footer{color:#668093 !important}/* بازطراحی کارت‌ها و منوها */
+nav{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:10px !important;
+  overflow:visible !important;
+  position:sticky;
+}
+nav button{
+  width:100%;
+  min-height:54px;
+  white-space:normal !important;
+  font-size:13px;
+}
+.card{
+  background:#ffffff !important;
+  color:#243449 !important;
+  border:1px solid #dce6ed !important;
+  border-radius:20px !important;
+  box-shadow:0 5px 18px #18364a12 !important;
+}
+.card h2{
+  color:#087f8c !important;
+}
+.stat{
+  background:#f0f7fa !important;
+  color:#243449 !important;
+  border:1px solid #c9e2e8 !important;
+  border-radius:16px !important;
+}
+.stat small{color:#547184 !important}
+.stat strong{color:#123c55 !important}
+.item{
+  background:#f7fafc !important;
+  color:#243449 !important;
+  border:1px solid #dce6ed !important;
+  border-radius:14px !important;
+}
+.item strong{color:#087f8c !important}
+.muted{color:#647b8d !important}
+.empty{color:#647b8d !important}
+.calendar-head button{
+  background:#087f8c !important;
+  color:white !important;
+}
+.day{
+  background:#f0f7fa !important;
+  color:#243449 !important;
+  border-color:#cbdde6 !important;
+}
+.day.selected{
+  background:#087f8c !important;
+  color:white !important;
+  }</style>
 </head>
 <body>
 <header>
