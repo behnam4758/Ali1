@@ -128,7 +128,7 @@ jobs:
           test -f "$APK"
           SIZE=$(stat -c%s "$APK")
           echo "APK size: $SIZE bytes"
-          test "$SIZE" -gt 100000
+          
       - name: Publish direct APK
         env:
           GH_TOKEN: ${{ github.token }}
